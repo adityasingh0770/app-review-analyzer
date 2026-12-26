@@ -1,0 +1,201 @@
+# Synthetic sample reviews, written for this project. Format: CODE|severity|stars|text|note
+MS|3|1|Ordered two biryanis, got one. Paid ₹640 for both.|
+UPI|3|1|UPI took ₹380 from my account but the app says payment failed.|
+RF|3|1|Food never came and they refused to refund me.|Also: missing order
+LT|1|3|Dinner came 40 minutes after the promised time.|
+PR|2|2|Coupon said valid, then vanished at checkout. Gave up on the order.|
+OK||5|Quick delivery and the food was hot. No complaints.|
+CR|3|1|App closes every time I open a restaurant page. Cannot use it at all.|
+AD|2|2|It keeps switching to my old flat, so I had to cancel.|
+MS|3|1|Got someone else's order. My ₹520 is gone.|
+TR|1|3|The map froze at the same signal for half an hour.|
+CD|3|1|Sambar spilled all over the bag. Nothing was left to eat.|
+FE|1|2|Platform fee, packing fee, delivery fee. My ₹150 lunch cost ₹260.|
+CO|2|2|Rider left the food at the wrong tower and I had to go find it.|
+RF|3|1|Only got a ₹50 coupon for a ₹700 order that was completely wrong.|Also: wrong items
+UPI|3|1|Paid twice by UPI because the first payment never showed up.|
+MS|3|1|Paneer missing, only the rotis arrived. Waste of ₹350.|
+LT|2|1|Waited two hours, then had to cancel and cook.|
+PR|1|3|Offer banner is misleading. My code only worked on some items.|
+SU|2|2|Bot after bot. I never reached a real person about my order.|
+UN||2|Not good.|
+AD|3|1|Pin dropped two lanes away, the food went there and I lost ₹400.|
+MS|3|1|Ordered veg, received chicken. Threw the whole thing out.|
+OK||4|Good service. It has saved me on many late work nights.|
+COD|2|2|Cash on delivery is gone from my account, so I could not order.|
+LT|1|3|Always about 20 minutes later than the first estimate.|
+RF|3|1|They agreed to refund me weeks ago. I still have not got a rupee.|
+CD|1|3|Naan was cold but the rest was fine.|
+UPI|2|2|UPI page keeps loading and then times out. Ordered somewhere else.|
+MS|1|3|They forgot the raita. Small thing, but it happens a lot.|
+TR|1|3|Status said preparing until the rider was at my gate.|
+CH|2|2|Could not add a new card, so I gave up.|
+CO|3|1|Rider marked it delivered and drove off with my food.|
+FE|3|1|Charged me ₹90 extra after the order was already placed.|
+OK||5|Reordering my favourites takes ten seconds. Love it.|
+AD|2|2|Would not accept my flat number, so I could not finish the order.|
+LT|2|2|Lunch arrived after my break was over. I had to go without.|
+SU|3|1|Support closed my chat while I was asking about a missing ₹900 order.|Also: missing order
+CR|2|2|Freezes when I search. I restarted four times and quit.|
+CD|3|1|Cake arrived smashed on one side. Could not use it for the birthday.|
+PR|1|3|My ₹100 off code took three tries before it applied.|
+CH|3|1|Card payment went through, then the order cancelled itself. No money back yet.|Also: refund not paid
+MS|2|2|Main curry was missing, so I had to order again from another place.|
+TR|1|3|Arrival time jumped between 10 and 35 minutes the whole way.|
+RF|3|1|Refund denied because I reported the problem one day late.|
+CO|1|3|Rider kept calling even though the address was clear.|
+UN||3|Used to be okay, now I do not know.|
+UPI|3|1|₹560 debited by UPI, no order placed, and no message about it.|
+FE|1|3|Menu prices are higher here than in the restaurant.|
+LT|1|3|Rider had two other stops first, so mine was late.|
+COD|2|2|My parents only pay cash and the option is not there, so they cannot order.|
+MS|3|1|Three items on the bill, one in the bag. I paid for all three.|
+MS|3|1|Received an empty packet of fries and no burger. ₹280 wasted.|
+MS|2|2|No cutlery and no gravy, so I could not eat it at the office.|
+MS|1|3|Asked for extra chutney and it was missing again.|
+MS|3|1|Sent me mutton when I ordered a pure veg thali. Could not eat any of it.|
+MS|3|1|Half the family order was missing. Two kids went to bed hungry.|Also: late
+MS|1|3|Got a regular Coke in place of a Diet Coke.|
+MS|3|1|My order shows complete but the dessert I paid ₹220 for was never packed.|
+MS|2|2|Wrong size pizza. It was too small for four people so we ordered again.|
+MS|3|1|Someone else's name was on the bag and nothing in it was mine.|
+MS|1|3|One paratha short out of five. It keeps happening.|
+MS|3|1|Whole order missing. The bag had only tissues and ketchup.|
+MS|2|2|Received a different dish and had to cook dinner after all.|
+MS|3|1|Paid for a combo and got just the drink.|
+MS|1|3|Forgot the onions and lemon. Not a big deal but still.|
+MS|3|1|Egg biryani came as plain rice with no eggs. ₹310 down the drain.|
+MS|2|2|Ordered without nuts because of an allergy. They sent it with nuts, so I could not eat it.|
+MS|3|1|They delivered yesterday's order from another customer. Mine never came.|
+MS|1|4|Good app overall, but my order is missing a small item every week.|
+MS|3|1|Two of the four meals I paid for were not in the bag.|Also: support did not help
+LT|1|3|Promised in 30 minutes, came in 55.|
+LT|1|3|Rain or no rain, it is always half an hour late.|
+LT|2|1|Guests left before the food reached us. Had to cancel the second half.|
+LT|1|3|Slow on weekends. Last Sunday it took over an hour.|
+LT|2|2|Ordered at 8, still waiting at 10. I cancelled it.|
+LT|1|2|The delivery time keeps getting pushed by five minutes, again and again.|Also: tracking
+LT|1|3|Breakfast came at lunch time.|
+LT|2|2|My meeting started before the food came, so I skipped lunch.|
+LT|1|3|Restaurant is 2 km away and it still took 70 minutes.|
+LT|1|3|Paid for priority delivery and it was late anyway.|Also: fees
+LT|2|1|Waited so long that the kitchen closed and I had nothing for dinner.|
+LT|1|3|Late three times this week.|
+LT|1|3|Usually fine, but Friday nights are very delayed.|
+LT|1|2|Took 90 minutes for two dosas.|
+LT|2|2|Train was leaving, the order was late, so I left without it.|
+LT|1|3|No rider was assigned for 40 minutes.|
+LT|1|3|It came an hour late with no apology.|
+RF|3|1|Item was missing, I sent photos, and the refund was rejected in one minute.|Also: missing item
+RF|3|1|My ₹850 refund says processed but my bank has nothing.|
+RF|3|1|They cancelled my order and kept the money.|
+RF|3|1|Refund came as wallet credit that expired in a week. I wanted my money.|
+RF|3|1|Got back ₹60 out of ₹480 for food I could not eat.|
+RF|2|2|I had to raise the refund request five times before they looked at it.|
+RF|3|1|Restaurant was closed, order cancelled, still no refund after ten days.|
+RF|3|1|Charged a full cancellation fee ten seconds after ordering by mistake.|
+RF|3|1|They said I have asked for too many refunds and blocked the request.|
+RF|3|1|Sour curry, photo sent, refund refused. Very unfair policy.|Also: bad food
+RF|3|1|Refund of ₹1,200 stuck since last month. Mail me at test@example.com please.|
+RF|2|2|Refund took three weeks and many follow-ups.|
+RF|3|1|I was promised a full refund on chat and then got only half.|
+RF|3|1|Order never arrived and the app says it is not eligible for a refund.|Also: missing order
+UPI|3|1|UPI payment deducted twice for one order. ₹740 stuck.|
+UPI|2|2|My UPI app opens and then this app says transaction expired.|
+UPI|3|1|Money left my bank by UPI and the cart is still full.|
+UPI|2|2|UPI fails every evening, so I end up ordering from another app.|
+UPI|3|1|Paid through UPI, order not confirmed, amount not returned.|
+UPI|2|2|My saved UPI ID disappeared and it will not let me add it again.|
+UPI|3|1|₹299 debited by UPI three days ago and still showing pending.|
+UPI|2|2|UPI collect request never reaches my phone. Could not pay.|
+UPI|1|3|UPI works on the second try, never on the first.|
+UPI|3|1|UPI payment successful in my bank, failed in the app. Who has my money?|
+UPI|2|2|Scan and pay by UPI keeps spinning. I closed the app and gave up.|
+UPI|3|1|Two UPI debits, zero food.|
+CH|2|2|The place order button is greyed out and does not tell me why.|
+CH|2|2|Cart empties itself when I go to pay.|
+CH|3|1|Credit card charged ₹610 but the order page shows an error.|
+CH|2|2|Card OTP page never loads, so I cannot pay.|
+CH|1|3|Have to type my card details every single time.|
+CH|2|2|Checkout says restaurant not available after I spent ten minutes choosing.|
+CH|3|1|Wallet balance was cut but the order did not go through.|
+PR|2|2|New user offer rejected on my first order, so I left.|
+PR|1|3|Coupon needs a minimum of ₹499 and it only says so at the end.|
+PR|1|3|Half the coupons shown to me do not work.|
+PR|2|2|Bank card discount did not apply. I cancelled the order.|
+PR|1|2|Promo code expired one hour before the time in the ad.|
+PR|1|3|The 60% off offer is really 60% up to ₹80. Misleading.|
+PR|2|1|Code works for my friend but shows invalid for me. Did not order.|
+PR|1|3|Gold member discount is missing at most places near me.|
+PR|1|3|Applied the coupon, went back to add a dessert, and the coupon was gone.|
+PR|3|1|Discount showed on the cart but I was charged the full ₹900.|
+PR|1|3|Referral coupon still has not shown up for me.|
+AD|2|2|Location picks the next colony even with GPS on. Could not order.|
+AD|3|1|Order went to my office address that I had deleted. Lost ₹450.|
+AD|1|3|I have to move the map pin by hand every time.|
+AD|2|2|It says my area is not serviceable, but my neighbour orders daily.|
+AD|2|2|Cannot save a second address. The save button does nothing.|
+AD|1|3|Address search does not know my new building.|
+AD|3|1|Changed the address before paying and it still went to the old one.|
+AD|1|3|My landmark gets deleted from the address each time.|
+TR|1|3|Tracking shows the rider in a lake.|
+TR|1|3|App said arriving in 2 minutes for 25 minutes.|
+TR|1|3|Live map does not move unless I close and reopen the app.|
+TR|1|2|It said delivered while the rider was still on the way.|
+TR|1|3|No notification when the rider reached. The food sat outside.|
+TR|1|3|Order status is stuck on accepted even after I finished eating.|
+TR|2|2|I could not tell where the order was, so I waited downstairs for 30 minutes.|
+TR|1|3|The estimated time is a guess at best.|
+TR|1|3|Rider location disappears halfway.|
+TR|1|3|Tracking is one step behind real life.|
+CR|3|1|After the last update the app shows a white screen only.|
+CR|2|2|Crashes when I open my past orders.|
+CR|3|1|Logged out and the login OTP never comes. Locked out for two days.|
+CR|1|3|Very slow and heavy. It heats up my phone.|
+CR|2|2|App hangs while scrolling the menu, so I could not order.|
+CR|3|1|Will not open on my phone any more. Reinstalled twice.|
+CR|1|3|Videos in the feed make the app lag.|
+CR|2|2|Search freezes the keyboard. I had to force close it.|
+CR|3|1|Keeps crashing at start. Useless now.|
+CD|3|1|Curry leaked and soaked everything. Had to throw it away.|
+CD|1|3|Pizza was lukewarm.|
+CD|2|2|Ice cream arrived as milk. We could not serve it.|
+CD|3|1|Food smelled stale and made me sick.|
+CD|1|3|Dosa was soggy by the time it came.|
+CD|3|1|Container was broken and there was plastic in the rice.|
+CD|1|3|Fries always arrive soft and cold.|
+CD|3|1|Found a hair in the noodles. Could not eat the rest. ₹260 wasted.|
+CD|1|3|Coffee was half spilled in the bag.|
+CO|1|3|Rider was rude when I asked him to come to the third floor.|
+CO|2|2|Rider refused to come to my gate and I had to walk ten minutes.|
+CO|3|1|Delivery partner asked me to cancel and pay him directly.|
+CO|1|3|Rider did not have change and was annoyed about it.|
+CO|2|1|Left the bag on the road outside. A dog got to it first.|
+CO|1|3|Rider rang the bell ten times at midnight after I wrote do not ring.|
+CO|2|2|Delivery person shouted at my mother on the phone. She will not order again.|
+FE|1|3|A rain fee on a sunny day.|
+FE|1|2|Platform fee goes up every few months.|
+FE|1|3|Packing charge of ₹40 for one tea.|
+FE|1|2|The final price is always much higher than the price on the menu.|
+FE|2|2|Small cart fee made a snack cost double, so I did not order.|
+FE|3|1|Auto-renewed my membership for ₹300 without asking.|
+FE|1|3|Delivery is called free but the charges are hidden in other fees.|
+SU|2|2|Chat support pastes the same reply again and again.|
+SU|2|1|There is no phone number to call when something goes wrong.|
+SU|1|3|Support is polite but takes an hour to answer.|
+SU|3|1|Support marked my ₹650 complaint as solved without solving it.|
+SU|2|2|Help section only has fixed options and none match my problem.|
+SU|2|1|Agent left the chat in the middle. I had to explain it all again.|
+COD|2|2|Cash option vanished after one cancelled order. I do not use online payment.|
+COD|1|3|Cash on delivery shows up for some restaurants only.|
+COD|2|1|Please bring back cash payment. My father cannot order without it.|
+UN||1|Worst.|
+UN||3|It is what it is.|
+UN||2|Please improve.|
+OK||5|Great range of restaurants, even in my small town.|
+OK||5|Best app for late night food.|
+OK||4|Easy to use and quick to order.|
+OK||5|Rider was so kind and came up to the fifth floor.|
+OK||5|Always on time in my area. Very happy.|
+OK||4|Nice offers and a clean design.|
+OK||5|My grandmother learned to order on her own. Thank you.|
