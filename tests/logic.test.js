@@ -6,7 +6,7 @@ require(app("logic.js"));
 const A = globalThis.Analyzer;
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(app("sample.js"), "utf8"), ctx);
-const SAMPLE = { header: ["Date", "Stars", "Review text", "Main theme"], rows: ctx.window.SAMPLE_ROWS };
+const SAMPLE = { header: ["Date", "Stars", "Review text", "Label", "Severity"], rows: ctx.window.SAMPLE_ROWS };
 
 test("CSV: quotes, commas, line breaks, semicolons, UTF-16", () => {
   const t = A.parseCsv('Date,Review Text\r\n2026-01-01,"Bad, ""very"" bad\nand late"\r\n\r\n');
@@ -18,8 +18,8 @@ test("CSV: quotes, commas, line breaks, semicolons, UTF-16", () => {
 
 test("columns are guessed, including a Play Console header", () => {
   const h = ["Package Name", "Device", "Review Submit Date and Time", "Review Submit Millis Since Epoch", "Star Rating", "Review Title", "Review Text"];
-  assert.deepEqual(A.guessColumns(h), { text: 6, stars: 4, date: 2, label: -1 });
-  assert.deepEqual(A.guessColumns(SAMPLE.header), { text: 2, stars: 1, date: 0, label: 3 });
+  assert.deepEqual(A.guessColumns(h), { text: 6, stars: 4, date: 2, label: -1, labelSeverity: -1 });
+  assert.deepEqual(A.guessColumns(SAMPLE.header), { text: 2, stars: 1, date: 0, label: 3, labelSeverity: 4 });
 });
 
 test("personal details are removed and prices are kept", () => {
@@ -76,6 +76,23 @@ test("the prompt holds theme names but no review's own label, and no removed det
   assert.ok(Buffer.byteLength(prompt) < 262144);
 });
 
+test("label check: themes, severity and top 3 order", () => {
+  const review = (id, label, labelSeverity) => ({ id, text: "x", label, labelSeverity });
+  const got = (id, theme, severity) => ({ id, theme, cause: "", severity });
+  const reviews = [review(1, "A", 3), review(2, "A", 3), review(3, "B", 1), review(4, "Unsorted", null)];
+  let c = A.checkLabels([got(1, "a", 3), got(2, "A", 1), got(3, "B", 1), got(4, "Unsorted", null)], reviews);
+  assert.deepEqual([c.right, c.severity, c.top.shared], [4, { compared: 3, right: 2 }, 2]);
+  c = A.checkLabels([got(1, "A", 1), got(2, "B", 3), got(3, "B", 1), got(4, "Unsorted", null)], reviews);
+  assert.deepEqual([c.right, c.top.expected, c.top.got, c.top.sameOrder], [3, ["A", "B"], ["B", "A"], false]);
+  assert.equal(A.checkLabels([got(1, "A", 1)], [review(1, "A", null)]).top, null);
+});
+
+test("the labeled CSV gives the same result as the built-in sample", () => {
+  const t = A.parseCsv(fs.readFileSync(path.join(__dirname, "..", "data", "sample_reviews_labeled.csv"), "utf8"));
+  const run = (table) => { const p = A.prepare(table, A.guessColumns(table.header)); return A.checkLabels(A.analyzeByRules(p.reviews), p.reviews); };
+  assert.deepEqual([run(t).right, run(t).severity, run(t).top], [run(SAMPLE).right, run(SAMPLE).severity, run(SAMPLE).top]);
+});
+
 test("sample: every quote is word for word, counts match, accuracy printed", () => {
   const p = A.prepare(SAMPLE, A.guessColumns(SAMPLE.header));
   const as = A.analyzeByRules(p.reviews);
@@ -87,7 +104,7 @@ test("sample: every quote is word for word, counts match, accuracy printed", () 
   assert.equal(quotes.length, 5);
   for (const q of quotes) assert.ok(p.reviews.some((x) => x.text === q));
   const c = A.checkLabels(as, p.reviews);
-  console.log("rules vs labels:", c.right, "/", c.labeled);
+  console.log("rules vs labels:", c.right, "/", c.labeled, JSON.stringify(c.severity), JSON.stringify(c.top));
   console.log(r.themes.slice(0, 6).map((t) => t.name + " " + t.count + " " + t.score.toFixed(3)).join("\n"));
   if (process.env.SHOW) for (const m of c.misses) console.log(m.label, "->", m.got, "|", m.text);
 });

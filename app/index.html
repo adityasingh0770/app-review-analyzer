@@ -76,7 +76,7 @@ fieldset label { display: flex; gap: 8px; align-items: baseline; max-width: 44ch
 .reviews .meta { font-size: 14px; color: var(--muted); } .reviews .t { overflow-wrap: anywhere; }
 textarea { width: 100%; min-height: 250px; font: 15px/1.5 var(--body); color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 4px; padding: 12px; resize: vertical; }
 details summary { cursor: pointer; font-weight: 600; } .scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text-align: left; padding: 7px 14px 7px 0; border-top: 1px solid var(--line); vertical-align: top; min-width: 130px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text-align: left; padding: 7px 14px 7px 0; border-top: 1px solid var(--line); vertical-align: top; min-width: 130px; } table.checks td, table.checks th { min-width: 0; } table.checks th:last-child, table.checks td:last-child { padding-right: 0; }
 .error { color: var(--bad); font-weight: 600; }
 @media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 26px; } .panel { padding: 16px; } }
 </style>
@@ -139,7 +139,7 @@ const el = (tag, props, ...kids) => { const e = Object.assign(document.createEle
 const pct = (x) => (100 * x).toFixed(1).replace(/\.0$/, "") + "%";
 const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
-const SAMPLE = { header: ["Date", "Stars", "Review text", "Hand label"], rows: window.SAMPLE_ROWS };
+const SAMPLE = { header: ["Date", "Stars", "Review text", "Label", "Severity"], rows: window.SAMPLE_ROWS };
 // Everything the page would lose on a reload.
 let S = { table: null, name: "", cols: null, method: "rules", run: null, edits: [], picked: null };
 let sample = null, stopper = null, prepared = null;
@@ -151,7 +151,7 @@ function openTable(table, name) {
 const table = () => (S.table === "sample" ? SAMPLE : S.table);
 
 /* ---------- Top panel ---------- */
-const ROLES = [["text", "Review text"], ["stars", "Star rating"], ["date", "Date"], ["label", "Hand label, if any"]];
+const ROLES = [["text", "Review text"], ["stars", "Star rating"], ["date", "Date"], ["label", "Your theme label, if any"], ["labelSeverity", "Your severity, if any"]];
 function drawColumns() {
   $("source").textContent = S.name + ", " + plural(table().rows.length, "row");
   $("sample-note").hidden = S.table !== "sample";
@@ -199,7 +199,8 @@ async function analyzeNow(method) {
   const mine = S.table;
   if (method === "rules") {
     finish(A.analyzeByRules(p.reviews), "rules", 0);
-    return say("Sorted " + plural(p.reviews.length, "review") + " with keyword rules.");
+    const unsorted = S.run.assignments.filter((a) => a.theme === A.UNSORTED).length;
+    return say("Sorted " + plural(p.reviews.length, "review") + " with keyword rules." + (unsorted > p.reviews.length / 2 ? " Most landed in Unsorted, because the rules only know food delivery. Claude suits other apps better." : ""));
   }
   const names = [...new Set(p.reviews.map((r) => r.label).filter(Boolean))].slice(0, 40);
   stopper = new AbortController();
@@ -303,11 +304,16 @@ function drawCheck() {
   $("check").hidden = !c.labeled;
   if (!c.labeled) return;
   const by = S.run.method === "claude" ? "Claude was given the label names, but not which review has which label." : "Keyword rules were used.";
-  $("check").replaceChildren(...[el("h2", { id: "h-check", textContent: "Check against hand labels" }),
-    el("p", {}, el("b", { textContent: c.right + " of " + c.labeled + " reviews (" + pct(c.right / c.labeled) + ")" }), " landed in the same theme as their hand label. The target is 80%. " + by),
-    S.table === "sample" ? el("p", { className: "note", textContent: "Measured on synthetic sample data. Upload real reviews with hand labels to measure real accuracy." }) : null,
+  const share = (x, n) => x + " of " + n + " (" + pct(x / n) + ")";
+  const checks = [["Reviews in the right theme", share(c.right, c.labeled), "80%"]];
+  if (c.severity) checks.push(["Right severity, where the theme is right", share(c.severity.right, c.severity.compared), "80%"]);
+  if (c.top) checks.push(["Top 3 problems in the right order", c.top.sameOrder ? "Yes" : "No. Labels give " + c.top.expected.join(", ") + ". This result gives " + c.top.got.join(", ") + ".", "Yes"]);
+  $("check").replaceChildren(...[el("h2", { id: "h-check", textContent: "Check against your labels" }),
+    el("p", { textContent: "Your file has labels, so the first result is compared with them. Later merges and renames do not change this. " + by }),
+    el("div", { className: "scroll" }, el("table", { className: "checks" }, el("thead", {}, el("tr", {}, ...["Check", "Result", "Target"].map((h) => el("th", { textContent: h })))), el("tbody", {}, ...checks.map((row) => el("tr", {}, ...row.map((v) => el("td", { textContent: v }))))))),
+    S.table === "sample" ? el("p", { className: "note", textContent: "Measured on synthetic sample data. Upload real reviews with your own labels to measure real accuracy." }) : null,
     c.misses.length ? el("details", {}, el("summary", { textContent: "See the " + plural(c.misses.length, "review") + " that differ" }), el("div", { className: "scroll" }, el("table", {},
-      el("thead", {}, el("tr", {}, ...["Review", "Hand label", "Sorted into"].map((h) => el("th", { textContent: h })))),
+      el("thead", {}, el("tr", {}, ...["Review", "Your label", "Sorted into"].map((h) => el("th", { textContent: h })))),
       el("tbody", {}, ...c.misses.map((m) => el("tr", {}, ...[m.text, m.label, m.got].map((v) => el("td", { textContent: v })))))))) : null].filter(Boolean));
 }
 
@@ -323,7 +329,7 @@ function claudeReady(fn) {
   $("claude-note").textContent = fn ? "Finds the problems itself. Sends the review text without emails and phone numbers, and uses your Claude plan. Names are removed only where they are easy to spot, so check your file first." : "Only works when this page is open in Claude and you are signed in.";
 }
 function start(saved) {
-  if (saved && saved.table && saved.cols) { S = saved; drawColumns(); draw(); $("m-rules").checked = S.method !== "claude"; }
+  if (saved && saved.table && saved.cols) { S = { ...saved, cols: { labelSeverity: -1, ...saved.cols } }; drawColumns(); draw(); $("m-rules").checked = S.method !== "claude"; }
   else { openTable(null, "Sample reviews"); analyzeNow("rules"); }
 }
 claudeReady(null);

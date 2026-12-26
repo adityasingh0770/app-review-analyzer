@@ -1,0 +1,12 @@
+{
+  "name": "app-review-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns app reviews into a ranked list of user problems, with the evidence behind each one.",
+  "scripts": {
+    "test": "node --test tests/logic.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -55,7 +55,8 @@
       text: find([/^review text$/i, /review.*(text|body|content)/i, /^(review|text|content|body|comment|feedback)s?$/i, /(text|body|content|comment)/i]),
       stars: find([/star/i, /rating/i, /^score$/i]),
       date: find([/^date$/i, /review.*(submit|created|date)(?!.*millis)/i, /date|created|submitted|^at$/i]),
-      label: find([/^main theme$/i, /hand label/i, /^(theme|label|category)$/i]),
+      label: find([/^main theme$/i, /^(hand )?label$/i, /^(theme|category)$/i]),
+      labelSeverity: find([/^(label(ed)? )?severity$/i]),
     };
   }
 
@@ -110,6 +111,7 @@
         stars: stars >= 1 && stars <= 5 ? stars : null,
         date: cell(r, cols.date).slice(0, 10),
         label: cell(r, cols.label),
+        labelSeverity: Number((/^[123](?!\d)/.exec(cell(r, cols.labelSeverity)) || [0])[0]) || null,
       });
     }
     return { reviews, skipped, redacted };
@@ -267,14 +269,30 @@
     return lines.join("\n");
   }
 
-  // Compares the first result, before any merge or rename, with the hand labels in the file.
+  // Compares the first result, before any merge or rename, with the labels in the file.
+  // Three checks, because themes can be right while the ranking is still wrong.
   function checkLabels(assignments, reviews) {
     const byId = new Map(assignments.map((a) => [a.id, a]));
     const labeled = reviews.filter((r) => r.label);
     const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
-    const misses = labeled.filter((r) => !same(byId.get(r.id).theme, r.label))
+    const matches = labeled.filter((r) => same(byId.get(r.id).theme, r.label));
+    const misses = labeled.filter((r) => !matches.includes(r))
       .map((r) => ({ id: r.id, text: r.text, label: r.label, got: byId.get(r.id).theme }));
-    return { labeled: labeled.length, right: labeled.length - misses.length, misses };
+
+    const rated = matches.filter((r) => r.labelSeverity && byId.get(r.id).severity);
+    const severity = rated.length ? { compared: rated.length, right: rated.filter((r) => r.labelSeverity === byId.get(r.id).severity).length } : null;
+
+    // The order from the labels needs a severity on every labelled problem.
+    const hasTheme = (r) => !same(r.label, UNSORTED) && !same(r.label, NO_PROBLEM);
+    let top = null;
+    if (labeled.some(hasTheme) && labeled.every((r) => r.labelSeverity || !hasTheme(r))) {
+      const names = (list) => rank(list, []).themes.slice(0, 3).map((t) => t.name);
+      const expected = names(labeled.map((r) => ({ id: r.id, theme: r.label, cause: "", severity: hasTheme(r) ? r.labelSeverity : null })));
+      const got = names(labeled.map((r) => byId.get(r.id)));
+      top = { expected, got, sameOrder: expected.length === got.length && expected.every((n, i) => same(n, got[i])),
+        shared: expected.filter((n) => got.some((g) => same(n, g))).length };
+    }
+    return { labeled: labeled.length, right: matches.length, misses, severity, top };
   }
 
   root.Analyzer = { MAX_REVIEWS, UNSORTED, NO_PROBLEM, decodeFile, parseCsv, guessColumns, redact, isMixedLanguage, prepare,

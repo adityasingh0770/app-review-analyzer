@@ -1,4 +1,4 @@
-# AI feedback analyzer case study
+# App review analyzer case study
 
 December 26, 2026
 
@@ -33,7 +33,7 @@ I used Claude to help draft the documents, the synthetic reviews and the code.
 
 ## What the first test showed
 
-Sorting reviews into the right theme is not enough to get the ranking right. The keyword rules matched 175 of 200 labels (87.5%), above the 80% target, yet put the top two problems in the wrong order.
+Sorting reviews into the right theme is not enough to get the ranking right. The keyword rules matched 175 of 200 labels (87.5%), above the 80% target, yet put the top two problems in the wrong order. Severity just missed its own 80% target: it was right for 129 of the 162 reviews with a problem in the right theme (79.6%).
 
 | Problem | Score from the labels | Score from the keyword rules |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Sorting reviews into the right theme is not enough to get the ranking right. The
 | Refund refused | 0.260 (2nd) | 0.195 (1st) |
 | UPI payment fails | 0.200 (3rd) | 0.165 (3rd) |
 
-The rules missed 7 of the 26 reviews about missing or wrong items, and rated that problem as less severe than the labels did. **What I would change:** also measure severity and the order of the top 3, not only theme accuracy.
+The rules missed 7 of the 26 reviews about missing or wrong items, and rated that problem as less severe than the labels did. **What I changed:** the prototype now checks theme, severity and the order of the top 3 whenever a file has labels. I left the rules as they were, because tuning them on this sample would only make the score look better.
 
 > ⚠️ Measured on synthetic reviews that were written and labeled for this demo, so real accuracy is still to be measured. The Claude option has not been scored yet.
 

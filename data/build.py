@@ -43,22 +43,23 @@ sample = [[None, r[2], r[3], THEMES[r[0]][0]] for r in first]
 for i, s in enumerate(sample):
     s[0] = (date(2026, 11, 25) + timedelta(days=i * 30 // 50)).isoformat()
 labeled = [[s[0], s[1], s[2], s[3], THEMES[r[0]][1], SEV[r[1]], r[4]] for s, r in zip(sample, first)] + out
+labeled.sort(key=lambda r: r[0])
 with open(HERE / "sample_reviews_labeled.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["Date", "Stars", "Review text", "Main theme", "Cause", "Severity", "Notes"])
     w.writerows(labeled)
 
-sample = [[o[0], o[1], o[2], o[3]] for o in out] + sample
+sample = [[r[0], r[1], r[2], r[3], r[5][:1]] for r in labeled]
 mixed = [
     "Khana thanda tha aur rider bhi late aaya", "Refund nahi mila, bahut bakwas service hai",
     "App bilkul nahi chal raha hai", "Bahut accha app hai, sab time pe milta hai",
     "Mera paisa kat gaya par order nahi aaya", "Delivery boy ka behaviour accha nahi tha",
 ]
-for i, m in enumerate(mixed):
-    sample.insert(20 + i * 30, ["2026-11-0%d" % (i + 1), 2, m, ""])
-js = "// Synthetic sample reviews, written for this project. Columns: date, stars, text, hand label.\nwindow.SAMPLE_ROWS = [\n"
+sample += [["2026-11-0%d" % (i + 1), 5 if "accha app" in m else 2, m, "", ""] for i, m in enumerate(mixed)]
+sample.sort(key=lambda r: r[0])
+js = "// Synthetic sample reviews, written for this project. Columns: date, stars, text, theme label, severity label.\nwindow.SAMPLE_ROWS = [\n"
 js += ",\n".join(json.dumps(s, ensure_ascii=False) for s in sample) + "\n];\n"
-(APP / "sample.js").write_text(js, encoding="utf-8")
+(APP / "sample.js").write_text(js, encoding="utf-8", newline="\n")
 
 tot = collections.defaultdict(lambda: [0, 0])
 for code, sev, *_ in rows:

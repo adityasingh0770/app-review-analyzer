@@ -1,10 +1,10 @@
-# AI feedback analyzer PRD
+# App review analyzer PRD
 
 December 26, 2026
 
 ## Summary
 
-The AI feedback analyzer turns a batch of app reviews into a short, ranked list of user problems, each backed by the reviews behind it. It is for product managers (PMs) at small app companies who read reviews by hand.
+The app review analyzer turns a batch of app reviews into a short, ranked list of user problems, each backed by the reviews behind it. It is for product managers (PMs) at small app companies who read reviews by hand.
 
 **The bet:** PMs will act on an AI-made ranking if they can open the evidence behind every theme and correct what the AI got wrong.
 
@@ -103,12 +103,12 @@ The biggest risk is that a general AI chatbot is already good enough.
 - Should recent reviews count more in the ranking?
 - Do PMs want a ranking, or only well-sorted evidence?
 - Should v1 separate app, service and policy problems automatically?
-- Should accuracy also cover severity and the order of the top 3? In a trial on synthetic reviews, 87.5% of themes matched but the top two problems swapped places.
+- What should the targets be for severity and the order of the top 3? The prototype now checks both. In a trial on synthetic reviews, 87.5% of themes and 79.6% of severities matched, but the top two problems swapped places.
 - How should names be removed reliably? The prototype catches emails and phone numbers, but only the most obvious names.
 
 ## First test: Zomato in India
 
-The first test uses 200 recent public reviews of the Zomato customer app in India, all in English. Food delivery is a hard test because one review often mixes an app problem with a delivery problem.
+The first real test will use 200 recent public reviews of the Zomato customer app in India, all in English. Food delivery is a hard test because one review often mixes an app problem with a delivery problem.
 
 **Why India only:** fees, refund rules and payment methods can differ between countries, and the author knows this market. Reviews from other countries are left out.
 
